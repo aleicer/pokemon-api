@@ -1,0 +1,14 @@
+import { Controller, Get } from '@nestjs/common'
+
+import { PokemonService } from './pokemon.service'
+
+@Controller('pokemon')
+export class PokemonController {
+  constructor (private readonly pokemonService: PokemonService) {}
+
+  @Get()
+  getInfo (): any {
+    return this.pokemonService.getInfo()
+  }
+}
+
